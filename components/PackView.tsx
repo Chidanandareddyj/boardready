@@ -17,9 +17,12 @@ const lines = (text: string) => text.split("\n").map((s) => s.trim()).filter(Boo
 export default function PackView({
   initialPack,
   editable = true,
+  printable = true,
 }: {
   initialPack: LessonPack;
   editable?: boolean;
+  /** Only one pack per page should own the print area. */
+  printable?: boolean;
 }) {
   const [pack, setPack] = useState<LessonPack>(initialPack);
   const [tab, setTab] = useState<Tab>("slides");
@@ -353,6 +356,7 @@ export default function PackView({
       </div>
 
       {/* Print-only: A4 worksheet + quiz + answer key */}
+      {printable && (
       <div className="print-area" aria-hidden="true">
         <h1>{pack.title}</h1>
         <div className="print-meta">
@@ -413,6 +417,7 @@ export default function PackView({
         </ol>
         <p className="print-foot">Made with BoardReady — board slides, worksheet and quiz from one topic.</p>
       </div>
+      )}
     </div>
   );
 }

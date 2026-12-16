@@ -21,8 +21,8 @@ export default function Home() {
 
   return (
     <main>
-      <div className="wrap screen-only">
-        <header className="site-header">
+      <div className="wrap">
+        <header className="site-header screen-only">
           <Link className="logo" href="/">
             Board<em>Ready</em>
           </Link>
@@ -31,7 +31,7 @@ export default function Home() {
           </p>
         </header>
 
-        <section className="board">
+        <section className="board screen-only">
           <p className="hero-kicker">For the teacher preparing tonight&apos;s lesson —</p>
           <h1 className="hero-title">
             One topic in. A <span className="u">ready-to-teach</span> lesson out.
@@ -52,8 +52,8 @@ export default function Home() {
 
         {pack && (
           <section className="section" ref={resultRef}>
-            <h2 className="section-title">Your lesson pack is ready ✎</h2>
-            <p className="section-sub">
+            <h2 className="section-title screen-only">Your lesson pack is ready ✎</h2>
+            <p className="section-sub screen-only">
               Flip the boards, edit any text, then print the worksheet + quiz or
               copy a share link for another teacher.
             </p>
@@ -62,16 +62,16 @@ export default function Home() {
         )}
 
         <section className="section">
-          <h2 className="section-title">See a real pack — no sign-up</h2>
-          <p className="section-sub">
+          <h2 className="section-title screen-only">See a real pack — no sign-up</h2>
+          <p className="section-sub screen-only">
             This is a complete Class 8 Social Science pack for “The French
             Revolution”, exactly as a teacher receives it. Try the tabs, the
             answer key, and print preview.
           </p>
-          <PackView initialPack={EXAMPLE_PACKS[0]} />
+          <PackView initialPack={EXAMPLE_PACKS[0]} printable={!pack} />
         </section>
 
-        <section className="section">
+        <section className="section screen-only">
           <h2 className="section-title">How it works</h2>
           <div className="steps">
             <div className="step">
@@ -92,7 +92,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section">
+        <section className="section screen-only">
           <div className="story">
             <h2>Built for teachers like my mother</h2>
             <p>
